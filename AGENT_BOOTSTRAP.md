@@ -40,7 +40,7 @@ Verify that:
 
 ### Step 3 — Apply Non-Destructive Installation (`--apply`)
 
-Install the plugin bundle, atomically register `obsidian-agent-mesh` in `.obsidian/community-plugins.json`, scaffold `AgentMesh/` Markdown notes, and install `skills/agent-mesh-orchestrator/SKILL.md` into every detected peer agent (automatic `.bak.<timestamp>` backups are created before overwriting any existing skill):
+Install the plugin bundle, atomically register `agent-mesh` in `.obsidian/community-plugins.json`, scaffold `AgentMesh/` Markdown notes, and install `skills/agent-mesh-orchestrator/SKILL.md` into every detected peer agent (automatic `.bak.<timestamp>` backups are created before overwriting any existing skill):
 
 ```bash
 python bridge/bootstrap_agent_mesh.py --vault "<VAULT_PATH>" --apply --json
@@ -69,5 +69,5 @@ python bridge/agent_mesh_bridge.py collect-telemetry --vault "<VAULT_PATH>" --js
    ```
 3. Report back to the user with:
    - List of auto-detected local agents & installed skill paths
-   - Confirmation that `obsidian-agent-mesh` is registered in `.obsidian/community-plugins.json`
+   - Confirmation that `agent-mesh` is registered in `.obsidian/community-plugins.json`
    - Reminder to reload Obsidian (or enable Community Plugins if disabled) and click the **AgentMesh** network icon in the left ribbon to open the **Mission Control Cockpit**!

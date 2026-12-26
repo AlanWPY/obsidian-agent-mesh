@@ -29,7 +29,7 @@ from dataclasses import dataclass, asdict
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
-PLUGIN_ID = "obsidian-agent-mesh"
+PLUGIN_ID = "agent-mesh"
 SKILL_DIR_NAME = "agent-mesh-orchestrator"
 ROLLBACK_MANIFEST_REL = ".agentmesh/bootstrap_backup.json"
 

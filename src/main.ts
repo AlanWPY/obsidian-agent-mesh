@@ -39,7 +39,7 @@ export default class AgentMeshPlugin extends Plugin {
     });
 
     this.addCommand({
-      id: "open-agent-mesh-cockpit",
+      id: "open-cockpit",
       name: "Open Mission Control Cockpit",
       callback: () => {
         void this.activateCockpitView("missions");
@@ -47,7 +47,7 @@ export default class AgentMeshPlugin extends Plugin {
     });
 
     this.addCommand({
-      id: "open-agent-mesh-calendar",
+      id: "open-token-calendar",
       name: "Open Token Heatmap Calendar",
       callback: () => {
         void this.activateCockpitView("calendar");
@@ -55,7 +55,7 @@ export default class AgentMeshPlugin extends Plugin {
     });
 
     this.addCommand({
-      id: "scan-configure-local-agents",
+      id: "scan-local-agents",
       name: "Scan & Configure Local Agents (Auto-Discovery)",
       callback: async () => {
         const res = await this.bridge.runBootstrapApply();

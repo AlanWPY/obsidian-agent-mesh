@@ -252,11 +252,11 @@ ${moduleEntries.join(",\n")}
   }
 
   const manifest = JSON.parse(fs.readFileSync(manifestPath, "utf-8"));
-  if (manifest.id !== "obsidian-agent-mesh") {
+  if (manifest.id !== "agent-mesh") {
     throw new Error(`manifest.id mismatch: ${manifest.id}`);
   }
   if (manifest.isDesktopOnly !== false) {
-    throw new Error(`obsidian-agent-mesh must keep isDesktopOnly: false`);
+    throw new Error(`agent-mesh must keep isDesktopOnly: false`);
   }
 
   const rootMainPath = path.join(__dirname, "main.js");

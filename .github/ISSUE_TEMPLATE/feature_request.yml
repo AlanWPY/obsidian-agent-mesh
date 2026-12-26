@@ -1,0 +1,16 @@
+name: Feature Request / New Agent Adapter
+description: Suggest a new feature or support for another local AI coding agent
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or Use Case
+      description: What workflow or local AI agent would you like AgentMesh to support?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed Solution / CLI Details
+      description: If requesting a new agent adapter, include its CLI command, session resume flags, and log directory path.

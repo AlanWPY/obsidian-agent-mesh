@@ -1,6 +1,6 @@
 {
   "name": "obsidian-agent-mesh",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Local-first multi-agent mission control, session orchestration, auto-discovery, and token telemetry cockpit for Obsidian.",
   "main": "main.js",
   "license": "MIT",

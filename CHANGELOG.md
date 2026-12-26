@@ -2,6 +2,12 @@
 
 All notable changes to **AgentMesh — Multi-Agent Orchestrator** will be documented in this file.
 
+## [1.1.1] - 2026-12-27
+
+### Changed
+- **Official Obsidian Community Plugin Registry Compliance**: Updated `manifest.json` `id` to `agent-mesh` (removing the forbidden `obsidian-` prefix), shortened command IDs (`open-cockpit`, `open-token-calendar`, `scan-local-agents`), and refined plugin description to satisfy `obsidianmd/obsidian-releases` automated checks.
+- **Community Health Files**: Added `.github/ISSUE_TEMPLATE/` (Bug Report & Feature Request), `PULL_REQUEST_TEMPLATE.md`, and `CONTRIBUTING.md`.
+
 ## [1.1.0] - 2026-12-27
 
 ### Added

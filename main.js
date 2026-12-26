@@ -42,7 +42,7 @@ class AgentMeshPlugin extends Plugin {
     });
 
     this.addCommand({
-      id: "open-agent-mesh-cockpit",
+      id: "open-cockpit",
       name: "Open Mission Control Cockpit",
       callback: () => {
         void this.activateCockpitView("missions");
@@ -50,7 +50,7 @@ class AgentMeshPlugin extends Plugin {
     });
 
     this.addCommand({
-      id: "open-agent-mesh-calendar",
+      id: "open-token-calendar",
       name: "Open Token Heatmap Calendar",
       callback: () => {
         void this.activateCockpitView("calendar");
@@ -58,7 +58,7 @@ class AgentMeshPlugin extends Plugin {
     });
 
     this.addCommand({
-      id: "scan-configure-local-agents",
+      id: "scan-local-agents",
       name: "Scan & Configure Local Agents (Auto-Discovery)",
       callback: async () => {
         const res = await this.bridge.runBootstrapApply();
@@ -1231,8 +1231,8 @@ const { PluginSettingTab, Setting } = require("obsidian");
 const DEFAULT_SETTINGS                    = {
   telemetryPath: ".agentmesh/telemetry.json",
   commandQueuePath: ".agentmesh/command_queue.json",
-  bridgeScriptPath: ".obsidian/plugins/obsidian-agent-mesh/bridge/agent_mesh_bridge.py",
-  bootstrapScriptPath: ".obsidian/plugins/obsidian-agent-mesh/bridge/bootstrap_agent_mesh.py",
+  bridgeScriptPath: ".obsidian/plugins/agent-mesh/bridge/agent_mesh_bridge.py",
+  bootstrapScriptPath: ".obsidian/plugins/agent-mesh/bridge/bootstrap_agent_mesh.py",
   pythonExecutable: "python",
   autoRefreshSeconds: 15,
   proactiveDelegation: true,

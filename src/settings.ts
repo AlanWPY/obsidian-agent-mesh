@@ -5,8 +5,8 @@ import type { AgentMeshSettings } from "./types";
 export const DEFAULT_SETTINGS: AgentMeshSettings = {
   telemetryPath: ".agentmesh/telemetry.json",
   commandQueuePath: ".agentmesh/command_queue.json",
-  bridgeScriptPath: ".obsidian/plugins/obsidian-agent-mesh/bridge/agent_mesh_bridge.py",
-  bootstrapScriptPath: ".obsidian/plugins/obsidian-agent-mesh/bridge/bootstrap_agent_mesh.py",
+  bridgeScriptPath: ".obsidian/plugins/agent-mesh/bridge/agent_mesh_bridge.py",
+  bootstrapScriptPath: ".obsidian/plugins/agent-mesh/bridge/bootstrap_agent_mesh.py",
   pythonExecutable: "python",
   autoRefreshSeconds: 15,
   proactiveDelegation: true,

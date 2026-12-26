@@ -47,7 +47,7 @@ Read AGENT_BOOTSTRAP.md and set up AgentMesh for my Obsidian vault at "/path/to/
 The agent follows [`AGENT_BOOTSTRAP.md`](./AGENT_BOOTSTRAP.md) deterministically:
 1. Scans your OS (Windows / macOS / Linux) for installed peer AI agents.
 2. Installs `skills/agent-mesh-orchestrator/SKILL.md` into every detected agent with timestamped `.bak` backups (`--rollback` supported).
-3. Copies the compiled Obsidian plugin (`main.js`, `manifest.json`, `styles.css`, `bridge/`) and atomically registers `obsidian-agent-mesh` in `.obsidian/community-plugins.json`.
+3. Copies the compiled Obsidian plugin (`main.js`, `manifest.json`, `styles.css`, `bridge/`) and atomically registers `agent-mesh` in `.obsidian/community-plugins.json`.
 4. Scaffolds `AgentMesh/` (`00_Mesh_Home.md`, `TASKS.md`, `BLACKBOARD.md`, `HANDOFFS/`, `REVIEWS/`) and refreshes `.agentmesh/telemetry.json`.
 5. Runs a 1-step cross-agent discovery & handshake check.
 

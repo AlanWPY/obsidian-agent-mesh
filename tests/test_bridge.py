@@ -113,12 +113,12 @@ class TestBootstrapAndBridge(unittest.TestCase):
 
         plugins_list = json.loads((self.fake_vault / ".obsidian" / "community-plugins.json").read_text(encoding="utf-8"))
         self.assertIn("dataview", plugins_list)
-        self.assertIn("obsidian-agent-mesh", plugins_list)
+        self.assertIn("agent-mesh", plugins_list)
 
         self.assertTrue((self.fake_vault / "AgentMesh" / "00_Mesh_Home.md").exists())
         self.assertTrue((self.fake_vault / "AgentMesh" / "TASKS.md").exists())
         self.assertTrue((self.fake_vault / "AgentMesh" / "BLACKBOARD.md").exists())
-        self.assertTrue((self.fake_vault / ".obsidian" / "plugins" / "obsidian-agent-mesh" / "main.js").exists())
+        self.assertTrue((self.fake_vault / ".obsidian" / "plugins" / "agent-mesh" / "main.js").exists())
 
         # 3. Rollback restores original skill and community-plugins.json
         rb = boot.run_bootstrap(

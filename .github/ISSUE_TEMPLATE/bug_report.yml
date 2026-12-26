@@ -1,0 +1,41 @@
+name: Bug Report
+description: Report a bug in AgentMesh plugin, Python bridge, or auto-discovery bootstrap
+labels: ["bug", "triage"]
+body:
+  - type: input
+    id: version
+    attributes:
+      label: AgentMesh Version
+      placeholder: "e.g., 1.1.1"
+    validations:
+      required: true
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Operating System & Obsidian Platform
+      options:
+        - Windows (Desktop)
+        - macOS (Desktop)
+        - Linux (Desktop)
+        - Android (Mobile)
+        - iOS (Mobile)
+    validations:
+      required: true
+  - type: input
+    id: agents
+    attributes:
+      label: Local AI Agents Involved
+      placeholder: "e.g., Claude Code v1.x, Codex CLI v0.152, Gemini CLI"
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Clear description of the bug and expected behavior.
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Error Logs / CLI Output
+      description: Paste any console errors or `agent_mesh_bridge.py` JSON output (redact personal tokens).
+      render: text

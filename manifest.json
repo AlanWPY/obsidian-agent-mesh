@@ -1,9 +1,9 @@
 {
-  "id": "obsidian-agent-mesh",
+  "id": "agent-mesh",
   "name": "AgentMesh — Multi-Agent Orchestrator",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "minAppVersion": "1.5.0",
-  "description": "Local-first multi-agent mission control cockpit for Obsidian: auto-discover & configure local AI coding agents, orchestrate Solo or Lead+Collaborator workflows, inspect live agent sessions & outputs, and visualize daily token heatmaps.",
+  "description": "Local-first multi-agent mission control cockpit for orchestrating Claude Code, Codex CLI, Gemini CLI, and Aider sessions with auto-discovery, live output inspection, and token heatmaps.",
   "author": "AlanWPY",
   "authorUrl": "https://github.com/AlanWPY/obsidian-agent-mesh",
   "isDesktopOnly": false
