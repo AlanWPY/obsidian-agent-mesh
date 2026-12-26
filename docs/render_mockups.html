@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AgentMesh — Obsidian UI Showcase Renderer</title>
+  <link rel="stylesheet" href="../styles.css" />
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 1440px;
+      height: 900px;
+      overflow: hidden;
+      background: #0b0d13;
+      color: #e2e8f0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+    }
+
+    /* Authentic Obsidian Desktop Window Frame */
+    .obs-shell {
+      display: grid;
+      grid-template-rows: 38px 1fr;
+      width: 1440px;
+      height: 900px;
+      background: #0f1117;
+    }
+
+    .obs-titlebar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 14px;
+      background: #131620;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+      font-size: 12px;
+      color: #94a3b8;
+    }
+
+    .obs-traffic {
+      display: flex;
+      gap: 7px;
+      align-items: center;
+    }
+
+    .obs-tl {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+    }
+    .obs-tl-r { background: #ff5f57; }
+    .obs-tl-y { background: #febc2e; }
+    .obs-tl-g { background: #28c840; }
+
+    .obs-tab-strip {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .obs-window-tab {
+      padding: 5px 14px;
+      border-radius: 7px;
+      font-size: 12px;
+      color: #94a3b8;
+      background: transparent;
+    }
+
+    .obs-window-tab.is-active {
+      background: #1d2230;
+      color: #e2e8f0;
+      font-weight: 600;
+      border: 1px solid rgba(129, 140, 248, 0.25);
+    }
+
+    .obs-workspace {
+      display: grid;
+      grid-template-columns: 46px 218px 1fr;
+      height: 862px;
+      overflow: hidden;
+    }
+
+    .obs-ribbon {
+      background: #10131b;
+      border-right: 1px solid rgba(148, 163, 184, 0.12);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 12px 0;
+      gap: 14px;
+    }
+
+    .obs-rib-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #64748b;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .obs-rib-icon.is-active {
+      background: rgba(99, 102, 241, 0.22);
+      color: #a5b4fc;
+      border: 1px solid rgba(129, 140, 248, 0.45);
+    }
+
+    .obs-sidebar {
+      background: #12151e;
+      border-right: 1px solid rgba(148, 163, 184, 0.12);
+      padding: 14px 12px;
+      font-size: 12px;
+      color: #94a3b8;
+    }
+
+    .obs-vault-name {
+      font-weight: 700;
+      color: #e2e8f0;
+      font-size: 13px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .obs-tree-folder {
+      font-weight: 700;
+      color: #cbd5e1;
+      margin: 10px 0 5px;
+      font-size: 11.5px;
+      letter-spacing: 0.02em;
+    }
+
+    .obs-tree-item {
+      padding: 5px 8px;
+      border-radius: 6px;
+      margin-bottom: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .obs-tree-item.is-active {
+      background: rgba(99, 102, 241, 0.18);
+      color: #e2e8f0;
+      font-weight: 600;
+    }
+
+    .obs-main {
+      height: 862px;
+      overflow: hidden;
+      background: #0f1117;
+    }
+
+    /* Fine-tune compact layout inside 1440x900 showcase viewport */
+    .am-root {
+      padding: 12px 18px 14px;
+    }
+
+    .am-header {
+      margin-bottom: 10px;
+      padding-bottom: 10px;
+    }
+
+    .am-kpi-grid {
+      margin-bottom: 10px;
+      gap: 10px;
+    }
+
+    .am-kpi-card {
+      padding: 9px 13px;
+    }
+
+    .am-kpi-value {
+      font-size: 20px;
+    }
+
+    .am-tabs {
+      margin-bottom: 10px;
+      padding-bottom: 7px;
+    }
+
+    .am-mission-list {
+      gap: 9px;
+    }
+
+    .am-mission-card {
+      padding: 12px 14px;
+    }
+
+    .am-mission-summary {
+      margin-bottom: 8px;
+      font-size: 12px;
+      line-height: 1.4;
+    }
+
+    .am-pipeline {
+      margin-bottom: 8px;
+    }
+
+    .am-progress-wrap {
+      margin-bottom: 7px;
+    }
+
+    .am-inspector {
+      padding: 14px 16px;
+    }
+
+    .am-inspector-full {
+      max-width: 100%;
+    }
+
+    .am-assignment-card {
+      padding: 10px 12px;
+    }
+
+    .am-task-row {
+      padding: 5px 10px;
+    }
+
+    .am-split-fleet-console {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 16px;
+      align-items: start;
+    }
+
+    .am-fleet-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .am-assignment-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .am-heatmap-grid {
+      grid-template-rows: repeat(7, 21px);
+      grid-auto-columns: 21px;
+      gap: 6px;
+    }
+  </style>
+</head>
+<body>
+  <div class="obs-shell">
+    <div class="obs-titlebar">
+      <div class="obs-traffic">
+        <span class="obs-tl obs-tl-r"></span>
+        <span class="obs-tl obs-tl-y"></span>
+        <span class="obs-tl obs-tl-g"></span>
+        <span style="margin-left:10px;font-weight:600;color:#cbd5e1;">Engineering-Workspace — Obsidian v1.8</span>
+      </div>
+      <div class="obs-tab-strip">
+        <span class="obs-window-tab">00_Mesh_Home.md</span>
+        <span class="obs-window-tab is-active">AgentMesh Cockpit</span>
+        <span class="obs-window-tab">REV-MSN-001-auth-migration.md</span>
+      </div>
+      <div style="font-family:ui-monospace,SFMono-Regular,monospace;font-size:11px;color:#64748b;">
+        obsidian-agent-mesh v1.0.0 · local-first
+      </div>
+    </div>
+
+    <div class="obs-workspace">
+      <div class="obs-ribbon">
+        <div class="obs-rib-icon" title="Search">⌕</div>
+        <div class="obs-rib-icon" title="Graph">◎</div>
+        <div class="obs-rib-icon is-active" title="AgentMesh Cockpit">⌘</div>
+        <div class="obs-rib-icon" title="Daily Note">▦</div>
+        <div class="obs-rib-icon" title="Settings">⚙</div>
+      </div>
+
+      <div class="obs-sidebar">
+        <div class="obs-vault-name">
+          <span>Engineering-Workspace</span>
+          <span style="font-size:10px;color:#34d399;">● LIVE</span>
+        </div>
+        <div class="obs-tree-folder">▾ AgentMesh</div>
+        <div class="obs-tree-item is-active">📄 00_Mesh_Home.md</div>
+        <div class="obs-tree-item">📄 TASKS.md</div>
+        <div class="obs-tree-item">📄 BLACKBOARD.md</div>
+        <div class="obs-tree-folder">▾ HANDOFFS</div>
+        <div class="obs-tree-item">📄 HO-20261223-pkce-lock.md</div>
+        <div class="obs-tree-item">📄 HO-20261223-diff-reporter.md</div>
+        <div class="obs-tree-folder">▾ REVIEWS</div>
+        <div class="obs-tree-item">📄 REV-MSN-001-auth-migration.md</div>
+        <div class="obs-tree-item">📄 REV-MSN-002-graphql-gateway.md</div>
+        <div class="obs-tree-item">📄 REV-MSN-003-e2e-visual.md</div>
+        <div class="obs-tree-folder">▾ .agentmesh</div>
+        <div class="obs-tree-item" style="font-family:monospace;font-size:11px;">telemetry.json</div>
+        <div class="obs-tree-item" style="font-family:monospace;font-size:11px;">command_queue.json</div>
+      </div>
+
+      <div class="obs-main">
+        <div id="app" class="am-root"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const viewNum = params.get("view") || "1";
+
+    const MISSIONS = [
+      {
+        id: "MSN-001",
+        title: "OAuth2 + Passkey Auth Migration",
+        category: "Platform Security",
+        summary: "Migrate legacy JWT cookie sessions to WebAuthn passkeys and PKCE OAuth2 without breaking active mobile refresh tokens.",
+        status: "active",
+        priority: "P0",
+        lead: "claude",
+        collaborators: ["codex", "gemini"],
+        percent: 55,
+        label: "3/5 tasks · 1/2 reviews",
+        tokens: "284.6K",
+        assignments: [
+          {
+            agentName: "Claude Code",
+            role: "LEAD",
+            status: "working",
+            sessionId: "cld-9b42e108-7a1f",
+            task: "Coordinating dual-write migration & mobile client integration tests",
+            goal: "Zero-downtime cutover with 100% backward compatibility for v4.x mobile refresh tokens",
+            runtime: "14m 22s",
+            tokens: "124.8K",
+            output: "Delegated replay-nonce stress audit to Gemini CLI (session gem-3f91c204). Migration adapter passes 46/46 unit assertions; awaiting security sign-off before toggling canary flag."
+          },
+          {
+            agentName: "Codex CLI",
+            role: "COLLABORATOR",
+            status: "working",
+            sessionId: "cdx-019a7e44-2c8b",
+            task: "Hardening PKCE refresh-token rotation & Redis Lua lock",
+            goal: "Eliminate concurrent refresh race conditions under 500 req/s burst load",
+            runtime: "10m 15s",
+            tokens: "98.4K",
+            output: "Updated auth/pkce_store.ts with atomic compare-and-swap rotation. Benchmark shows p99 latency 4.1ms with 0 double-spend tokens across 10k concurrent replays."
+          },
+          {
+            agentName: "Gemini CLI",
+            role: "REVIEWER",
+            status: "waiting",
+            sessionId: "gem-3f91c204-8d0e",
+            task: "Independent red-team audit of WebAuthn origin binding & CSRF gates",
+            goal: "Verify zero origin-confusion or downgrade vectors across RP ID subdomains",
+            runtime: "6m 58s",
+            tokens: "61.4K",
+            output: "Flagged missing rpId strict-match assertion when X-Forwarded-Host is present. Patch suggestion written to REV-MSN-001-auth-migration.md."
+          }
+        ],
+        tasks: [
+          { id: "T-101", title: "Draft WebAuthn challenge & attestation schema", owner: "claude", done: true, audited: true },
+          { id: "T-102", title: "Implement PKCE token rotation middleware", owner: "codex", done: true, audited: true },
+          { id: "T-103", title: "Dual-write session store & rollback toggle", owner: "codex", done: true, audited: false },
+          { id: "T-104", title: "Security red-team audit on replay protection", owner: "gemini", done: false, audited: false },
+          { id: "T-105", title: "Run integration suite across iOS & web clients", owner: "claude", done: false, audited: false }
+        ]
+      },
+      {
+        id: "MSN-002",
+        title: "GraphQL Federation Gateway v2",
+        category: "Core Architecture",
+        summary: "Split monolithic GraphQL schema into Billing, Catalog, and Identity subgraphs with automated query-plan regression gates.",
+        status: "review",
+        priority: "P1",
+        lead: "codex",
+        collaborators: ["claude", "aider"],
+        percent: 97,
+        label: "4/4 tasks · 2/2 reviews",
+        tokens: "218.9K",
+        assignments: [],
+        tasks: []
+      },
+      {
+        id: "MSN-003",
+        title: "Automated E2E Visual Regression",
+        category: "Quality Engineering",
+        summary: "Build deterministic Playwright visual diff suite covering 24 checkout & dashboard flows with flaky-test quarantine.",
+        status: "active",
+        priority: "P2",
+        lead: "gemini",
+        collaborators: ["aider", "codex"],
+        percent: 35,
+        label: "2/4 tasks · 0/1 reviews",
+        tokens: "142.3K",
+        assignments: [],
+        tasks: []
+      }
+    ];
+
+    const AGENTS = [
+      { id: "claude", name: "Claude Code", installed: true, version: "v2.1.14", status: "working", path: "/usr/local/bin/claude", sessions: 6, tokens: "1.84M", share: "38%", caps: ["architecture", "code-review", "session-resume"] },
+      { id: "codex", name: "Codex CLI", installed: true, version: "v0.42.0", status: "working", path: "/usr/local/bin/codex", sessions: 9, tokens: "1.56M", share: "32%", caps: ["systems-code", "queue-resume", "benchmarking"] },
+      { id: "gemini", name: "Gemini CLI", installed: true, version: "v0.19.3", status: "working", path: "/usr/local/bin/gemini", sessions: 4, tokens: "982.4K", share: "20%", caps: ["security-audit", "long-context", "agentapi"] },
+      { id: "aider", name: "Aider", installed: true, version: "v0.84.1", status: "idle", path: "/usr/local/bin/aider", sessions: 3, tokens: "468.1K", share: "10%", caps: ["git-diffs", "ci-workflows", "test-authoring"] },
+      { id: "opencode", name: "OpenCode", installed: false, version: "NOT INSTALLED", status: "offline", path: "CLI `opencode` not found on PATH", sessions: 0, tokens: "0", share: "0%", caps: ["terminal-agent"] },
+      { id: "cursor", name: "Cursor CLI", installed: false, version: "NOT INSTALLED", status: "offline", path: "CLI `cursor-agent` not found on PATH", sessions: 0, tokens: "0", share: "0%", caps: ["ide-sync"] }
+    ];
+
+    const LOGS = [
+      { ts: "14:34:12", dir: "dispatch", from: "Claude Code (Lead)", to: "Codex CLI", sid: "cdx-019a7e44-2c8b", delta: "+4.2K tok", msg: "Patch `rpId` strict-match assertion from Gemini's review note and re-run the 10k replay stress benchmark." },
+      { ts: "14:33:48", dir: "response", from: "Codex CLI", to: "Claude Code (Lead)", sid: "cdx-019a7e44-2c8b", delta: "+11.8K tok", msg: "Active rollout writer detected -> fell back to `codex queue --thread`. CAS lock verified: 0 double-spends, 4.1ms p99." },
+      { ts: "14:32:55", dir: "response", from: "Gemini CLI", to: "Claude Code (Lead)", sid: "gem-3f91c204-8d0e", delta: "+9.6K tok", msg: "Security audit complete: 1 medium finding (`X-Forwarded-Host` rpId mismatch). Suggested fix archived in REV-MSN-001." },
+      { ts: "14:30:40", dir: "orchestrate", from: "AgentMesh Orchestrator", to: "Gemini CLI", sid: "gem-8840d21b-6e3f", delta: "+1.9K tok", msg: "Auto-detected pending subtask T-303 (`pixel-threshold diff reporter`) -> queued proactive handoff to idle Codex worker." },
+      { ts: "14:28:04", dir: "system", from: "Bridge Telemetry", to: "Obsidian Cockpit", sid: "local-bridge", delta: "", msg: "Auto-discovery scanned 6 local runtimes: 4 active (Claude Code, Codex CLI, Gemini CLI, Aider), 22 resumable sessions indexed." }
+    ];
+
+    function headerHtml(activeTab) {
+      return `
+        <div class="am-header">
+          <div class="am-brand">
+            <div class="am-title-row">
+              <span class="am-live-dot"></span>
+              <h1 class="am-title">AgentMesh</h1>
+              <span class="am-mode-badge am-badge-live">LIVE BRIDGE</span>
+            </div>
+            <div class="am-subtitle">Engineering-Workspace · Local-First Multi-Agent Orchestrator · Updated 14:35:00 UTC</div>
+          </div>
+          <div class="am-header-actions">
+            <button class="am-btn am-btn-primary">Scan &amp; Configure Local Agents</button>
+            <button class="am-btn am-btn-ghost">Refresh Telemetry</button>
+          </div>
+        </div>
+        <div class="am-kpi-grid">
+          <div class="am-kpi-card am-tone-indigo">
+            <div class="am-kpi-label">Active Missions</div>
+            <div class="am-kpi-value">3</div>
+            <div class="am-kpi-meta">2 executing · 1 in peer review</div>
+          </div>
+          <div class="am-kpi-card am-tone-emerald">
+            <div class="am-kpi-label">Local Agent Fleet</div>
+            <div class="am-kpi-value">4 Ready</div>
+            <div class="am-kpi-meta">3 currently working · skills synced</div>
+          </div>
+          <div class="am-kpi-card am-tone-cyan">
+            <div class="am-kpi-label">Resumable Sessions</div>
+            <div class="am-kpi-value">22</div>
+            <div class="am-kpi-meta">UUID + CWD + title indexed</div>
+          </div>
+          <div class="am-kpi-card am-tone-amber">
+            <div class="am-kpi-label">Cumulative Tokens</div>
+            <div class="am-kpi-value">4.86M</div>
+            <div class="am-kpi-meta">90-day local telemetry</div>
+          </div>
+        </div>
+        <div class="am-tabs">
+          <button class="am-tab ${activeTab === 'missions' ? 'is-active' : ''}">Mission Control (3)</button>
+          <button class="am-tab ${activeTab === 'inspector' ? 'is-active' : ''}">Mission Drill-Down Inspector</button>
+          <button class="am-tab ${activeTab === 'calendar' ? 'is-active' : ''}">Token Heatmap Calendar</button>
+          <button class="am-tab ${activeTab === 'fleet' ? 'is-active' : ''}">Agent Fleet &amp; Live Console (4/6)</button>
+        </div>
+      `;
+    }
+
+    function renderView1() {
+      const m0 = MISSIONS[0];
+      const cards = MISSIONS.map((m, i) => `
+        <div class="am-mission-card ${i === 0 ? 'is-selected' : ''}">
+          <div class="am-mission-top">
+            <div class="am-badge-group">
+              <span class="am-id-pill">${m.id}</span>
+              <span class="am-prio-pill am-prio-${m.priority.toLowerCase()}">${m.priority}</span>
+              <span class="am-cat-pill">${m.category}</span>
+            </div>
+            <span class="am-status-pill am-status-${m.status}">${m.status.toUpperCase()}</span>
+          </div>
+          <h3 class="am-mission-title">${m.title}</h3>
+          <p class="am-mission-summary">${m.summary}</p>
+          <div class="am-pipeline">
+            <span class="am-agent-chip am-agent-${m.lead}">LEAD · ${m.lead.toUpperCase()}</span>
+            <span class="am-pipe-connector"></span>
+            ${m.collaborators.map(c => `<span class="am-agent-chip am-agent-${c}">${c.toUpperCase()}</span>`).join("")}
+          </div>
+          <div class="am-progress-wrap">
+            <div class="am-progress-head">
+              <span class="am-progress-label">${m.label}</span>
+              <span class="am-progress-pct">${m.percent}%</span>
+            </div>
+            <div class="am-progress-track"><div class="am-progress-fill" style="width:${m.percent}%"></div></div>
+          </div>
+          <div class="am-mission-foot">
+            <span class="am-foot-meta">${m.collaborators.length + 1} agents bound · ${m.tokens} tokens</span>
+            <span class="am-foot-cta">Inspect Mission →</span>
+          </div>
+        </div>
+      `).join("");
+
+      const inspectorPreview = `
+        <div class="am-inspector">
+          <div class="am-inspector-head">
+            <div>
+              <span class="am-eyebrow">SELECTED MISSION · ${m0.id}</span>
+              <h2 class="am-inspector-title">${m0.title}</h2>
+            </div>
+            <div class="am-inspector-actions">
+              <button class="am-btn am-btn-primary am-btn-sm">Proactively Delegate</button>
+              <button class="am-btn am-btn-ghost am-btn-sm">Open Review Note</button>
+            </div>
+          </div>
+          <div class="am-inspector-summary">
+            <span>Computed Progress: <strong>${m0.percent}%</strong> (${m0.label})</span>
+            <span>Tokens: <strong>${m0.tokens}</strong></span>
+          </div>
+          <h3 class="am-section-title" style="margin-top:6px;">Active Working Agents</h3>
+          <div class="am-assignment-list">
+            ${m0.assignments.slice(0, 2).map(a => `
+              <div class="am-assignment-card">
+                <div class="am-assignment-top">
+                  <div class="am-assignment-who">
+                    <span class="am-dot am-dot-${a.status}"></span>
+                    <span class="am-assignment-name">${a.agentName}</span>
+                    <span class="am-role-tag">${a.role}</span>
+                  </div>
+                  <span class="am-session-pill">${a.sessionId}</span>
+                </div>
+                <div class="am-kv-grid">
+                  <div class="am-kv-item"><strong>Task:</strong> ${a.task}</div>
+                  <div class="am-kv-item"><strong>Goal:</strong> ${a.goal}</div>
+                </div>
+                <div class="am-assignment-metrics">
+                  <span>Runtime: ${a.runtime}</span>
+                  <span>Tokens: ${a.tokens}</span>
+                  <span>Status: ${a.status}</span>
+                </div>
+                <div class="am-output-snippet">
+                  <div class="am-snippet-label">LATEST OUTPUT SNIPPET</div>
+                  <p class="am-snippet-text">${a.output}</p>
+                </div>
+              </div>
+            `).join("")}
+          </div>
+        </div>
+      `;
+
+      return headerHtml("missions") + `<div class="am-missions-layout"><div class="am-mission-list">${cards}</div>${inspectorPreview}</div>`;
+    }
+
+    function renderView2() {
+      const m0 = MISSIONS[0];
+      return headerHtml("inspector") + `
+        <div class="am-inspector am-inspector-full">
+          <div class="am-inspector-head">
+            <div>
+              <span class="am-eyebrow">MISSION DRILL-DOWN INSPECTOR · ${m0.id} · PRIORITY ${m0.priority}</span>
+              <h2 class="am-inspector-title">${m0.title}</h2>
+            </div>
+            <div class="am-inspector-actions">
+              <button class="am-btn am-btn-primary am-btn-sm">Proactively Delegate to Collaborator</button>
+              <button class="am-btn am-btn-ghost am-btn-sm">Read All Session Outputs</button>
+              <button class="am-btn am-btn-ghost am-btn-sm">Open Review Note</button>
+            </div>
+          </div>
+
+          <div class="am-inspector-summary">
+            <span><strong>Dynamic Progress:</strong> ${m0.percent}% (${m0.label})</span>
+            <span><strong>Pipeline:</strong> CLAUDE (Lead) → CODEX + GEMINI</span>
+            <span><strong>Mission Tokens:</strong> ${m0.tokens}</span>
+            <span><strong>Review Artifact:</strong> AgentMesh/REVIEWS/REV-MSN-001-auth-migration.md</span>
+          </div>
+
+          <h3 class="am-section-title" style="margin-top:8px;">Bound Local Agent Sessions (Live Runtime &amp; Output Inspection)</h3>
+          <div class="am-assignment-grid-3">
+            ${m0.assignments.map(a => `
+              <div class="am-assignment-card">
+                <div class="am-assignment-top">
+                  <div class="am-assignment-who">
+                    <span class="am-dot am-dot-${a.status}"></span>
+                    <span class="am-assignment-name">${a.agentName}</span>
+                    <span class="am-role-tag">${a.role}</span>
+                  </div>
+                </div>
+                <div style="margin-bottom:8px;"><span class="am-session-pill">${a.sessionId}</span></div>
+                <div class="am-kv-grid">
+                  <div class="am-kv-item"><strong>Task:</strong> ${a.task}</div>
+                  <div class="am-kv-item"><strong>Goal:</strong> ${a.goal}</div>
+                </div>
+                <div class="am-assignment-metrics">
+                  <span>⏱ ${a.runtime}</span>
+                  <span>⚡ ${a.tokens}</span>
+                  <span>● ${a.status}</span>
+                </div>
+                <div class="am-output-snippet">
+                  <div class="am-snippet-label">LATEST OUTPUT</div>
+                  <p class="am-snippet-text">${a.output}</p>
+                </div>
+                <div class="am-assignment-actions">
+                  <button class="am-btn am-btn-ghost am-btn-xs">Read Latest Output</button>
+                  <button class="am-btn am-btn-primary am-btn-xs">Send Follow-up</button>
+                </div>
+              </div>
+            `).join("")}
+          </div>
+
+          <h3 class="am-section-title" style="margin-top:6px;">Subtask Verification Checklist &amp; Proactive Audit Gates</h3>
+          <div class="am-task-list">
+            ${m0.tasks.slice(0, 4).map(t => `
+              <div class="am-task-row ${t.done ? 'is-done' : ''}">
+                <span class="am-task-check">${t.done ? '✓' : '○'}</span>
+                <span class="am-task-title"><strong>${t.id}</strong> · ${t.title}</span>
+                <span class="am-agent-chip am-agent-${t.owner}">${t.owner.toUpperCase()}</span>
+                <span class="am-audit-tag ${t.audited ? 'is-audited' : 'is-pending'}">${t.audited ? 'PEER AUDITED' : (t.done ? 'NEEDS PEER AUDIT' : 'EXECUTING')}</span>
+              </div>
+            `).join("")}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderView3() {
+      const cells = [];
+      for (let i = 0; i < 280; i++) {
+        const seed = (i * 41 + 13) % 100;
+        const isWknd = (i % 7 === 0 || i % 7 === 6);
+        let lvl = 0;
+        if (!(isWknd && seed < 45)) {
+          if (seed > 80 || (i > 245 && seed > 55)) lvl = 4;
+          else if (seed > 58) lvl = 3;
+          else if (seed > 30) lvl = 2;
+          else lvl = 1;
+        }
+        cells.push(`<div class="am-hm-cell am-hm-lvl-${lvl}"></div>`);
+      }
+
+      const last14 = [
+        ["12-10", 52], ["12-11", 68], ["12-12", 44], ["12-13", 28],
+        ["12-14", 74], ["12-15", 82], ["12-16", 65], ["12-17", 91],
+        ["12-18", 79], ["12-19", 41], ["12-20", 35], ["12-21", 86],
+        ["12-22", 95], ["12-23", 100]
+      ];
+
+      return headerHtml("calendar") + `
+        <div class="am-filter-bar">
+          <button class="am-filter-pill is-active">All Agents (4.86M)</button>
+          <button class="am-filter-pill">Claude Code (1.84M)</button>
+          <button class="am-filter-pill">Codex CLI (1.56M)</button>
+          <button class="am-filter-pill">Gemini CLI (982K)</button>
+          <button class="am-filter-pill">Aider (468K)</button>
+        </div>
+        <div class="am-heatmap-kpis">
+          <div class="am-hm-stat"><span>180-Day Total</span><strong>4.86M tokens</strong></div>
+          <div class="am-hm-stat"><span>Active Days</span><strong>148 / 182 days</strong></div>
+          <div class="am-hm-stat"><span>Current Streak</span><strong>19 days</strong></div>
+          <div class="am-hm-stat"><span>Peak Day</span><strong>2026-12-23 (412.6K)</strong></div>
+        </div>
+        <div class="am-heatmap-panel">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+            <span style="font-size:13px;font-weight:700;">Daily Multi-Agent Token Intensity (Last 40 Weeks)</span>
+            <span style="font-size:11.5px;color:#94a3b8;">Embeddable in any note via <code>\`\`\`agent-mesh-calendar\`\`\`</code></span>
+          </div>
+          <div class="am-heatmap-grid">${cells.join("")}</div>
+          <div class="am-heatmap-legend">
+            <span>Less</span>
+            <span class="am-hm-cell am-hm-lvl-0"></span>
+            <span class="am-hm-cell am-hm-lvl-1"></span>
+            <span class="am-hm-cell am-hm-lvl-2"></span>
+            <span class="am-hm-cell am-hm-lvl-3"></span>
+            <span class="am-hm-cell am-hm-lvl-4"></span>
+            <span>More</span>
+          </div>
+        </div>
+        <h3 class="am-section-title" style="margin-top:6px;">Last 14 Days Token Velocity Breakdown</h3>
+        <div class="am-bars-chart">
+          ${last14.map(([d, h]) => `
+            <div class="am-bar-col">
+              <div class="am-bar-fill" style="height:${h}%"></div>
+              <span class="am-bar-label">${d}</span>
+            </div>
+          `).join("")}
+        </div>
+      `;
+    }
+
+    function renderView4() {
+      const fleetCards = AGENTS.map(a => `
+        <div class="am-fleet-card ${a.installed ? 'is-installed' : 'is-missing'}">
+          <div class="am-fleet-top">
+            <div class="am-assignment-who">
+              <span class="am-dot am-dot-${a.status}"></span>
+              <strong>${a.name}</strong>
+            </div>
+            <span class="am-status-pill ${a.installed ? 'am-status-active' : 'am-status-queued'}">${a.version}</span>
+          </div>
+          <div class="am-mono-path">${a.path}</div>
+          <div class="am-fleet-stats">
+            <span>Sessions: ${a.sessions}</span>
+            <span>Tokens: ${a.tokens} (${a.share})</span>
+            <span>Skill: ${a.installed ? '✓ Synced' : '—'}</span>
+          </div>
+          <div class="am-cap-row">${a.caps.map(c => `<span class="am-cap-pill">${c}</span>`).join("")}</div>
+        </div>
+      `).join("");
+
+      const logRows = LOGS.map(l => `
+        <div class="am-console-row am-dir-${l.dir}">
+          <div class="am-console-meta">
+            <span class="am-mono-cell">${l.ts}</span>
+            <span class="am-dir-badge am-dir-${l.dir}">${l.dir.toUpperCase()}</span>
+            <span class="am-console-route">${l.from} → ${l.to}</span>
+            <span class="am-session-pill">${l.sid}</span>
+            ${l.delta ? `<span class="am-foot-meta">${l.delta}</span>` : ""}
+          </div>
+          <div class="am-console-msg">${l.msg}</div>
+        </div>
+      `).join("");
+
+      return headerHtml("fleet") + `
+        <div class="am-split-fleet-console">
+          <div>
+            <h3 class="am-section-title" style="margin-top:0;">Auto-Detected Local Agent Fleet (One-Click Bootstrap)</h3>
+            <div class="am-fleet-grid-2">${fleetCards}</div>
+          </div>
+          <div>
+            <h3 class="am-section-title" style="margin-top:0;">Cross-Agent Live Session Control Console</h3>
+            <div class="am-console-composer" style="grid-template-columns: 1fr auto;margin-bottom:10px;">
+              <input class="am-input" value="Codex CLI · cdx-019a7e44-2c8b — Re-verify rpId strict-match & benchmark" />
+              <button class="am-btn am-btn-primary">Dispatch</button>
+            </div>
+            <div class="am-console-feed">${logRows}</div>
+          </div>
+        </div>
+      `;
+    }
+
+    const app = document.getElementById("app");
+    if (viewNum === "2") app.innerHTML = renderView2();
+    else if (viewNum === "3") app.innerHTML = renderView3();
+    else if (viewNum === "4") app.innerHTML = renderView4();
+    else app.innerHTML = renderView1();
+  </script>
+</body>
+</html>

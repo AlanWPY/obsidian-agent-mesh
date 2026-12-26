@@ -1,0 +1,46 @@
+name: Release Obsidian AgentMesh
+
+on:
+  push:
+    tags:
+      - "*.*.*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+
+      - name: Setup Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Build plugin bundle (zero-dependency)
+        run: node build.mjs
+
+      - name: Run plugin unit tests
+        run: node --test tests/agent-mesh.test.mjs
+
+      - name: Run Python bridge & bootstrap tests
+        run: python -m unittest discover -s tests -p "test_*.py" -v
+
+      - name: Create GitHub Release
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            main.js
+            manifest.json
+            styles.css
+            versions.json

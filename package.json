@@ -1,0 +1,28 @@
+{
+  "name": "obsidian-agent-mesh",
+  "version": "1.1.0",
+  "description": "Local-first multi-agent mission control, session orchestration, auto-discovery, and token telemetry cockpit for Obsidian.",
+  "main": "main.js",
+  "license": "MIT",
+  "keywords": [
+    "obsidian",
+    "obsidian-plugin",
+    "ai-agents",
+    "multi-agent",
+    "orchestrator",
+    "claude-code",
+    "codex",
+    "gemini-cli",
+    "aider",
+    "local-first"
+  ],
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --test tests/agent-mesh.test.mjs",
+    "test:bridge": "python -m unittest discover -s tests -p \"test_*.py\" -v",
+    "test:all": "node build.mjs && node --test tests/agent-mesh.test.mjs && python -m unittest discover -s tests -p \"test_*.py\" -v"
+  },
+  "engines": {
+    "node": ">=22.18.0"
+  }
+}
