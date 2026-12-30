@@ -1,6 +1,6 @@
 # AgentMesh — Multi-Agent Orchestrator for Obsidian
 
-> **English** | [简体中文](./README_CN.md)
+> **English** | [简体中文](./README_CN.md) | [🌐 Live Showcase Site](https://alanwpy.github.io/obsidian-agent-mesh/)
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-6366f1.svg)](./LICENSE)
 [![Obsidian](https://img.shields.io/badge/Obsidian-v1.5%2B-7c3aed.svg)](https://obsidian.md)
@@ -9,6 +9,12 @@
 [![Local-First](https://img.shields.io/badge/Architecture-100%25%20Local--First-f59e0b.svg)](#privacy--local-first-design)
 
 Turn your **Obsidian vault** into a **local-first Multi-Agent Mission Control Cockpit** that auto-discovers your installed AI coding agents (**Claude Code**, **Codex CLI**, **Gemini CLI / Antigravity**, **Aider**, **OpenCode**, **Cursor CLI**, **Qwen Code**), coordinates Lead -> Collaborator -> Independent Reviewer workflows, inspects live sessions in real time, and tracks daily token velocity with a GitHub-style heatmap calendar.
+
+<p align="center">
+  <img src="./docs/demo/agentmesh-demo.gif" alt="Obsidian AgentMesh 10-Second Animated Walkthrough" width="900" />
+</p>
+
+> 🎬 **Full 1080p Narrated Video Walkthroughs (with subtitles):** [English 1080p MP4](https://github.com/AlanWPY/obsidian-agent-mesh/releases/latest/download/AgentMesh_Demo_EN_1080p.mp4) · [中文 1080p 视频演示](https://github.com/AlanWPY/obsidian-agent-mesh/releases/latest/download/AgentMesh_Demo_ZH_1080p.mp4)
 
 ---
 

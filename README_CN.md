@@ -1,6 +1,6 @@
 # AgentMesh — Obsidian 本地多智能体编排指挥舱
 
-> [English](./README.md) | **简体中文**
+> [English](./README.md) | **简体中文** | [🌐 在线产品展示页](https://alanwpy.github.io/obsidian-agent-mesh/)
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-6366f1.svg)](./LICENSE)
 [![Obsidian](https://img.shields.io/badge/Obsidian-v1.5%2B-7c3aed.svg)](https://obsidian.md)
@@ -9,6 +9,12 @@
 [![Local-First](https://img.shields.io/badge/Architecture-100%25%20本地优先-f59e0b.svg)](#隐私与本地优先设计)
 
 将你的 **Obsidian 知识库（Vault）** 升级为**本地优先的多智能体任务控制中心**：一键自动发现本机已安装的 AI 编程智能体（**Claude Code**、**Codex CLI**、**Gemini CLI / Antigravity**、**Aider**、**OpenCode**、**Cursor CLI**、**Qwen Code**），实现 **主控（Lead）→ 协作者（Collaborator）→ 独立复核（Reviewer）** 的跨会话协同、实时任务下钻检视，以及 GitHub 风格的每日 Token 消耗热力图日历。
+
+<p align="center">
+  <img src="./docs/demo/agentmesh-demo.gif" alt="Obsidian AgentMesh 10秒动态界面演示" width="900" />
+</p>
+
+> 🎬 **高清配音演示视频（1080p 带字幕）：** [中文 1080p 演示视频 (MP4)](https://github.com/AlanWPY/obsidian-agent-mesh/releases/latest/download/AgentMesh_Demo_ZH_1080p.mp4) · [English 1080p Video](https://github.com/AlanWPY/obsidian-agent-mesh/releases/latest/download/AgentMesh_Demo_EN_1080p.mp4)
 
 ---
 
